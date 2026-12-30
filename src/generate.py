@@ -1,6 +1,6 @@
 """Generate every Wisp Material theme from one OKLCH palette.
 
-Run: python3 src/generate.py   (writes zed/, rex/, neovim/, xcode/)
+Run: python3 src/generate.py   (writes zed/, ghostty/, rex/, neovim/, xcode/)
 """
 import json, math, os
 
@@ -261,9 +261,10 @@ if __name__ == "__main__":
     zed = {"$schema": "https://zed.dev/schema/themes/v0.2.0.json", "name": NAME, "author": "charliewkelley", "themes": themes}
     write(os.path.join(root, "zed", "themes", "wisp-material.json"), json.dumps(zed, indent=2) + "\n")
 
-    # Rex (Ghostty theme format)
+    # Ghostty, and Rex (which imports Ghostty theme files)
     for t, p in zip(themes, (light, dark)):
-        write(os.path.join(root, "rex", t["name"]), ghostty(t, p))
+        for app in ("ghostty", "rex"):
+            write(os.path.join(root, app, t["name"]), ghostty(t, p))
 
     # Neovim
     lua = nvim_lua([("light", nvim_palette(themes[0], light)), ("dark", nvim_palette(themes[1], dark))],

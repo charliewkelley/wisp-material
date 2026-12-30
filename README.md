@@ -2,7 +2,7 @@
 
 Light and dark themes for long coding sessions, built for low eye strain
 without giving up readability. One OKLCH palette generates matching themes
-for **Zed**, **Rex**, **Neovim** and **Xcode**.
+for **Zed**, **Ghostty**, **Rex**, **Neovim** and **Xcode**.
 
 - **No pure black or white.** Off-white and soft charcoal backgrounds cut
   glare and halation.
@@ -18,23 +18,19 @@ for **Zed**, **Rex**, **Neovim** and **Xcode**.
 
 ## Install
 
-Install everything at once:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/charliewkelley/wisp-material/main/install.sh | sh -s -- all
-```
-
-Or pick targets: `sh -s -- zed neovim`. From a clone, run
-`./install.sh zed rex neovim xcode`.
+Each theme installs on its own with a few plain shell commands. Every
+download URL below points at a file in this repo, so you can also clone
+the repo and copy the files instead.
 
 ### Zed
 
 ```sh
-curl -fsSL --create-dirs -o ~/.config/zed/themes/wisp-material.json \
+mkdir -p ~/.config/zed/themes
+curl -fsSL -o ~/.config/zed/themes/wisp-material.json \
   https://raw.githubusercontent.com/charliewkelley/wisp-material/main/zed/themes/wisp-material.json
 ```
 
-Then in `settings.json`:
+Then add to `~/.config/zed/settings.json`:
 
 ```json
 "theme": {
@@ -44,32 +40,60 @@ Then in `settings.json`:
 }
 ```
 
-The `zed/` folder is also a Zed extension: clone the repo and use
+The `zed/` folder is also a Zed extension: clone the repo and run
 **zed: install dev extension** on `zed/`.
+
+### Ghostty
+
+```sh
+mkdir -p ~/.config/ghostty/themes
+curl -fsSL -o ~/.config/ghostty/themes/"Wisp Material Light" \
+  "https://raw.githubusercontent.com/charliewkelley/wisp-material/main/ghostty/Wisp%20Material%20Light"
+curl -fsSL -o ~/.config/ghostty/themes/"Wisp Material Dark" \
+  "https://raw.githubusercontent.com/charliewkelley/wisp-material/main/ghostty/Wisp%20Material%20Dark"
+```
+
+Then add to `~/.config/ghostty/config`:
+
+```
+theme = light:Wisp Material Light,dark:Wisp Material Dark
+```
 
 ### Rex
 
+Rex imports Ghostty theme files. Download them:
+
 ```sh
-curl -fsSL https://raw.githubusercontent.com/charliewkelley/wisp-material/main/install.sh | sh -s -- rex
+mkdir -p ~/.config/rex/themes
+curl -fsSL -o ~/.config/rex/themes/"Wisp Material Light" \
+  "https://raw.githubusercontent.com/charliewkelley/wisp-material/main/rex/Wisp%20Material%20Light"
+curl -fsSL -o ~/.config/rex/themes/"Wisp Material Dark" \
+  "https://raw.githubusercontent.com/charliewkelley/wisp-material/main/rex/Wisp%20Material%20Dark"
 ```
 
-This downloads both themes to `~/.config/rex/themes/`, and if Remote
-Control is on (Settings > General), imports them and sets them for light
-and dark mode. Otherwise run **Import Theme File** in Rex on each file,
-then choose them under Settings > Light Theme / Dark Theme.
+Then, in Rex, run **Import Theme File** from the command palette for
+each file, and choose them under Settings > Light Theme and Settings >
+Dark Theme.
 
-The files are standard Ghostty themes, so they also work in Ghostty
-(`~/.config/ghostty/themes/`, then
-`theme = light:Wisp Material Light,dark:Wisp Material Dark`).
+Or do the same from the shell (needs Settings > General > Remote Control
+turned on):
+
+```sh
+rex do client.theme.import path="$HOME/.config/rex/themes/Wisp Material Light"
+rex do client.theme.import path="$HOME/.config/rex/themes/Wisp Material Dark"
+rex do client.setting.themes.light.palette value="Wisp Material Light"
+rex do client.setting.themes.dark.palette value="Wisp Material Dark"
+```
 
 ### Neovim
 
 ```sh
-curl -fsSL --create-dirs -o ~/.config/nvim/colors/wisp-material.lua \
+mkdir -p ~/.config/nvim/colors
+curl -fsSL -o ~/.config/nvim/colors/wisp-material.lua \
   https://raw.githubusercontent.com/charliewkelley/wisp-material/main/neovim/colors/wisp-material.lua
 ```
 
-Then in `init.lua`:
+Then add to `init.lua`:
 
 ```lua
 vim.cmd.colorscheme 'wisp-material'
@@ -83,7 +107,12 @@ mini.nvim are themed, along with the 16 terminal colors.
 ### Xcode (27+)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/charliewkelley/wisp-material/main/install.sh | sh -s -- xcode
+dir=~/Library/Developer/Xcode/UserData/FontAndColorThemes
+mkdir -p "$dir"
+curl -fsSL -o "$dir/Wisp Material Light.xcworkspacecolortheme" \
+  "https://raw.githubusercontent.com/charliewkelley/wisp-material/main/xcode/Wisp%20Material%20Light.xcworkspacecolortheme"
+curl -fsSL -o "$dir/Wisp Material Dark.xcworkspacecolortheme" \
+  "https://raw.githubusercontent.com/charliewkelley/wisp-material/main/xcode/Wisp%20Material%20Dark.xcworkspacecolortheme"
 ```
 
 Restart Xcode. In Settings > Themes, pick **Wisp Material Light** while
@@ -113,7 +142,7 @@ Every theme is generated from the OKLCH values in `src/generate.py`
 python3 src/generate.py
 ```
 
-It rewrites `zed/`, `rex/`, `neovim/` and `xcode/`, and prints the
+It rewrites `zed/`, `ghostty/`, `rex/`, `neovim/` and `xcode/`, and prints the
 WCAG and APCA contrast of each color against the background so you can
 keep the balance. The Neovim highlight groups live in
 `src/nvim_template.lua`.
