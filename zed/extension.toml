@@ -1,0 +1,7 @@
+id = "wisp-material"
+name = "Wisp Material"
+version = "0.1.0"
+schema_version = 1
+authors = ["charliewkelley"]
+description = "Low eye strain light and dark themes with minimal, evenly balanced syntax highlighting."
+repository = "https://github.com/charliewkelley/wisp-material"
