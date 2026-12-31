@@ -2,7 +2,8 @@
 
 Light and dark themes for long coding sessions, built for low eye strain
 without giving up readability. One OKLCH palette generates matching themes
-for **Zed**, **Ghostty**, **Rex**, **Neovim** and **Xcode**.
+for **Zed**, **Ghostty**, **Rex**, **Neovim** and **Xcode**, plus a
+matching macOS wallpaper.
 
 - **No pure black or white.** Off-white and soft charcoal backgrounds cut
   glare and halation.
@@ -118,6 +119,21 @@ curl -fsSL -o "$dir/Wisp Material Dark.xcworkspacecolortheme" \
 Restart Xcode. In Settings > Themes, pick **Wisp Material Light** while
 macOS is in light mode and **Wisp Material Dark** in dark mode. Xcode
 remembers one theme per mode and switches with the system.
+
+### Wallpaper (macOS)
+
+`wallpaper/Wisp Material Halo.heic` is a dynamic wallpaper: a soft halo
+of the palette colors that switches between light and dark with the
+system.
+
+```sh
+mkdir -p ~/Pictures/Wallpapers
+curl -fsSL -o ~/Pictures/Wallpapers/"Wisp Material Halo.heic" \
+  "https://raw.githubusercontent.com/charliewkelley/wisp-material/main/wallpaper/Wisp%20Material%20Halo.heic"
+```
+
+Then choose it in System Settings > Wallpaper > Add Photo, and pick
+**Automatic** so it follows light and dark mode.
 
 ## Palette
 
